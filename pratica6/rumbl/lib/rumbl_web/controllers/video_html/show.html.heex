@@ -1,0 +1,9 @@
+<Layouts.app flash={@flash}>
+  <h1>Vídeo {@video.id}</h1>
+
+  <p><strong>ID:</strong> {@video.id}</p>
+  <p><strong>Título:</strong> {@video.title}</p>
+  <p><strong>URL:</strong> <a href={@video.url}>[link para vídeo]</a></p>
+
+  <.link navigate={~p"/videos"}>Voltar para a lista</.link>
+</Layouts.app>
