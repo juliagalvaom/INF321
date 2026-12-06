@@ -17,6 +17,8 @@ defmodule RumblWeb.Router do
   scope "/", RumblWeb do
     pipe_through :browser
 
+    resources "/users", UserController
+
     get "/videos", VideoController, :index
     get "/videos/:id", VideoController, :show
     get "/", PageController, :home

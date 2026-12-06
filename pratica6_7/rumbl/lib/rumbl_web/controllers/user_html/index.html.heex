@@ -1,0 +1,27 @@
+<Layouts.app flash={@flash}>
+  <h1>Listing Users</h1>
+
+  <p><.link navigate={~p"/users/new"}>Novo usuário</.link></p>
+
+  <table>
+    <tbody>
+      <%= for user <- @users do %>
+        <tr>
+          <td><b>{user.name}</b> ({user.id})</td>
+          <td>{user.username}</td>
+          <td><.link navigate={~p"/users/#{user.id}"}>View</.link></td>
+          <td><.link navigate={~p"/users/#{user.id}/edit"}>Edit</.link></td>
+          <td>
+            <.link
+              href={~p"/users/#{user.id}"}
+              method="delete"
+              data-confirm="Tem certeza que deseja excluir este usuário?"
+            >
+              Delete
+            </.link>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</Layouts.app>
