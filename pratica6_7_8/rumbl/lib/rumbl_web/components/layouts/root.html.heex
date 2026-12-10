@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <.live_title default="Rumbl" suffix=" · Phoenix Framework" phx-no-format>{assigns[:page_title]}</.live_title>
+    <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
+    <link phx-track-static rel="stylesheet" href={~p"/assets/default.css"} />
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/js/app.js"}>
+    </script>
+  </head>
+  <body>
+    <header style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #f4f4f5; border-bottom: 1px solid #d4d4d8;">
+      <.link href={~p"/"} style="font-weight: bold;">Rumbl</.link>
+
+      <div style="margin-left: auto; display: flex; align-items: center; gap: 1rem;">
+        <%= if @current_user do %>
+          <span>Olá, {@current_user.name}!</span>
+          <.link href={~p"/users/#{@current_user.id}/edit"}>Meu perfil</.link>
+          <.link href={~p"/sessions"} method="delete">Sair</.link>
+        <% else %>
+          <.link href={~p"/sessions/new"}>Entrar</.link>
+          <.link href={~p"/users/new"}>Cadastrar</.link>
+        <% end %>
+      </div>
+    </header>
+    
+    {@inner_content}
+  </body>
+</html>

@@ -1,8 +1,13 @@
 defmodule RumblWeb.UserController do
   use RumblWeb, :controller
 
+  import RumblWeb.Auth, only: [authenticate_user: 2]
+
   alias Rumbl.Accounts
   alias Rumbl.Accounts.User
+
+  plug :authenticate_user when action in [:index, :show, :edit, :update, :delete]
+  plug :authorize_user when action in [:edit, :update]
 
   def index(conn, _params) do
     users = Accounts.list_users()
@@ -59,4 +64,17 @@ defmodule RumblWeb.UserController do
     |> put_flash(:info, "#{user.name} deleted!")
     |> redirect(to: ~p"/users")
   end
+
+    defp authorize_user(conn, _opts) do
+    user = conn.assigns.current_user
+
+    if user && conn.params["id"] == to_string(user.id) do
+      conn
+    else
+      conn
+      |> put_flash(:error, "You cannot edit other users")
+      |> redirect(to: ~p"/")
+      |> halt()
+    end
+    end
 end
